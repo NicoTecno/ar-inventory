@@ -1,0 +1,75 @@
+/* @import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+} */
+
+@import "tailwindcss";
+
+/* 1. Reset total para que la cámara ocupe toda la pantalla */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Evita que aparezcan barras de scroll */
+  background-color: #000; /* Fondo negro mientras carga la cámara */
+}
+
+/* 2. Forzar a que el lienzo de A-Frame se centre y cubra todo */
+.a-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+  position: absolute !important;
+}
+
+/* 3. Estilos opcionales por si usas fuentes de Geist más adelante */
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: sans-serif;
+}
+
+/* Elimina cualquier scroll y asegura el centrado */
+#__next, main {
+  width: 100%;
+  height: 100%;
+}
+
+/* Fuerza al video de la cámara a centrarse */
+video {
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  object-fit: cover !important; /* Esto hace que cubra toda la pantalla sin espacios negros */
+  width: 100vw !important;
+  height: 100vh !important;
+}
